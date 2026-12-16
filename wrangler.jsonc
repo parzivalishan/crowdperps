@@ -1,0 +1,18 @@
+{
+  "name": "crowdperps",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // The Next.js static export.
+    "directory": "./out",
+    "binding": "ASSETS",
+    // /api/* goes to the Worker; everything else is served straight from assets.
+    "run_worker_first": ["/api/*"],
+    // Unknown paths fall back to the app's 404 page.
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+  // Secrets (not in this file):
+  //   wrangler secret put CENTAUR_API_KEY
+  // NEXT_PUBLIC_WC_PROJECT_ID is public and baked into the frontend at build time.
+}
